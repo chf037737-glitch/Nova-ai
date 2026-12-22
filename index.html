@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f1f4ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#121b30;border-bottom:1px solid #293653}
+.logo{font-size:25px;font-weight:bold;color:#a99aff}
+main{max-width:750px;margin:55px auto;padding:20px;text-align:center}
+h1{font-size:32px}
+p{color:#aab8d0}
+.chat{background:#131e34;border:1px solid #293653;border-radius:18px;padding:18px;margin-top:30px}
+#messages{min-height:180px;max-height:350px;overflow:auto;text-align:left}
+.msg{padding:12px;margin:10px 0;border-radius:12px;white-space:pre-wrap}
+.user{background:#554db0;margin-left:35px}
+.bot{background:#23314c;margin-right:35px}
+form{display:flex;gap:8px;margin-top:15px}
+input{flex:1;min-width:0;padding:14px;border-radius:10px;border:1px solid #43516c;background:#0b1427;color:white}
+button{padding:13px 18px;border:0;border-radius:10px;background:#8175ed;color:white;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.card{background:#17243c;padding:15px;border-radius:12px;color:#e8edff}
+footer{margin-top:40px;color:#8190aa;font-size:12px}
+@media(max-width:500px){.cards{grid-template-columns:1fr}main{margin:25px auto}}
+</style>
+</head>
+<body>
+<header><div class="logo">✧ NOVA AI</div><small>YOUR PERSONAL AI ASSISTANT</small></header>
+<main>
+<h1>Hello! I'm NOVA AI.</h1>
+<p>Your personal space to think, create and get things done.</p>
+<section class="chat">
+<h3>✦ Chat with NOVA</h3>
+<div id="messages">
+<div class="msg bot">Hello! Welcome to NOVA AI. How can I help you today?</div>
+</div>
+<form id="chatForm">
+<input id="prompt" placeholder="Ask NOVA anything..." autocomplete="off">
+<button type="submit">Send</button>
+</form>
+</section>
+<div class="cards">
+<div class="card">🔎<br><b>Research</b><p>Explore ideas</p></div>
+<div class="card">✍️<br><b>Writing</b><p>Create content</p></div>
+<div class="card">💻<br><b>Coding</b><p>Build projects</p></div>
+</div>
+<footer>NOVA AI · First prototype · Version 0.1</footer>
+</main>
+<script>
+const form=document.getElementById("chatForm");
+const input=document.getElementById("prompt");
+const messages=document.getElementById("messages");
+form.addEventListener("submit",function(e){
+e.preventDefault();
+const q=input.value.trim();
+if(!q)return;
+addMessage(q,"user");
+input.value="";
+let answer="Thanks for your message! NOVA's interface is working. Its real AI brain will be connected in the next development step.";
+if(/hello|hi/i.test(q))answer="Hello! I am NOVA AI. Nice to meet you!";
+if(/help|how/i.test(q))answer="I can help with research, writing, planning and coding. More AI features are coming soon.";
+addMessage(answer,"bot");
+});
+function addMessage(text,type){
+const div=document.createElement("div");
+div.className="msg "+type;
+div.textContent=text;
+messages.appendChild(div);
+messages.scrollTop=messages.scrollHeight;
+}
+</script>
+</body>
+</html>
