@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050b1a;color:#fff;font-family:Arial;display:flex;min-height:100vh}
+.side{width:180px;background:#0a1226;padding:20px;display:flex;flex-direction:column;gap:15px}
+.side b{color:#8b7bff}.side div{color:#94a3b8;font-size:13px;padding:8px;border-radius:10px}.side .on{background:#1e2a4a;color:#fff}
+.main{flex:1;padding:25px;text-align:center}
+.robot{font-size:100px;background:radial-gradient(circle,#3b82f6,transparent);border-radius:50%;width:180px;height:180px;display:flex;align-items:center;justify-content:center;margin:20px auto}
+.card{background:#0f1a33;border-radius:15px;padding:12px;margin:8px;display:inline-block;width:130px;font-size:12px;text-align:left}
+.right{width:260px;background:#0a1226;padding:20px}
+.box{background:#0f1a33;border-radius:15px;padding:15px;margin-bottom:15px;font-size:13px}
+input{width:80%;padding:13px;border-radius:25px;border:1px solid #334155;background:#0f1a33;color:#fff}
+button{background:#3b82f6;border:0;padding:12px 16px;border-radius:50%;color:#fff}
+@media(max-width:800px){.side,.right{display:none}}
+</style>
+</head>
+<body>
+<div class="side"><b>✦ NOVA AI</b><div class="on">💬 Chat</div><div>📊 Dashboard</div><div>✅ Tasks</div><div>📅 Calendar</div><div>📝 Notes</div><div>🔗 Integrations</div><div>⚙️ Settings</div><div style="margin-top:auto">🌙 Dark Mode ON<br><br>👤 CH Faisal<br>Premium User</div></div>
+<div class="main">
+<h2 style="text-align:left">Hello, CH Faisal! 👋<br><span style="font-weight:400;font-size:16px;color:#94a3b8">How can I help you today?</span></h2>
+<div class="robot">🤖</div>
+<div><div class="card">Create a content calendar for next month</div><div class="card">Summarize this PDF document</div><div class="card">What's the weather like tomorrow?</div><div class="card">Help me write an email to my team</div></div>
+<div style="margin-top:20px"><input id="msg" placeholder="Type your message here..."><button onclick="send()">➤</button></div>
+<div id="chat" style="text-align:left;margin-top:20px"></div>
+<div style="font-size:12px;color:#94a3b8;margin-top:15px">🔍 Smart Search &nbsp; 🎨 Generate Image &nbsp; 💡 Brainstorm &nbsp; ... More</div>
+</div>
+<div class="right">
+<div class="box"><b>Integrations</b><br><br>🟢 Slack &nbsp; 💬 WhatsApp &nbsp; 📧 Gmail<br><br>🐦 Twitter &nbsp; 📸 Instagram &nbsp; 💼 LinkedIn</div>
+<div class="box"><b>Today's Tasks</b><br><br>☐ Team Standup - 10:00 AM<br>☐ Review Marketing Plan<br>☐ Client Presentation</div>
+<div class="box"><b>Productivity</b><br><h1 style="color:#3b82f6">87%</h1>Tasks Completed: 24<br>Focus Time: 1h 45m<br>Meetings: 6</div>
+</div>
+<script>
+async function send(){let m=document.getElementById('msg').value;if(!m)return;let c=document.getElementById('chat');c.innerHTML+=`<div style="background:#7c5cff;padding:10px;border-radius:12px;margin:8px 0">You: ${m}</div>`;document.getElementById('msg').value='';let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m})});let d=await r.json();c.innerHTML+=`<div style="background:#1e293b;padding:10px;border-radius:12px">🤖 NOVA: ${d.reply||d.message||'OK'}</div>`}
+</script>
+</body>
+</html>
