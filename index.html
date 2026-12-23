@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVA AI - Jessica</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#040914;color:#fff;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#0a1222;border-bottom:1px solid #1e2a44}
+.logo{font-weight:bold;font-size:16px}.logo span{color:#3b82f6}
+.search{background:#16233f;border:none;padding:8px 14px;border-radius:20px;color:#fff;width:45%;outline:none}
+.flex{display:flex;gap:12px;padding:12px;flex-wrap:wrap}
+.side{background:#0a1222;border-radius:16px;padding:16px;width:170px;border:1px solid #1e2a44}
+.side h3{color:#3b82f6;margin-bottom:14px}.side div{padding:10px;border-radius:10px;color:#aaa;font-size:13px;cursor:pointer}
+.side .on{background:#1e3a5f;color:#fff}.user{margin-top:20px;background:#111c33;padding:10px;border-radius:12px;font-size:13px}
+.main{flex:1;min-width:300px;text-align:center;background:#071126;border:1px solid #1e2a44;border-radius:18px;padding:18px}
+.main h1{font-size:26px}.main p{color:#aaa;font-size:13px;margin:6px 0 10px}
+.robot{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid #3b82f6;box-shadow:0 0 45px #3b82f6;margin:10px}
+.cards{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.card{background:#111c33;border:1px solid #22345a;padding:11px;border-radius:13px;width:48%;font-size:12px;text-align:left;cursor:pointer}
+.chat{background:#0a1222;border:1px solid #22345a;border-radius:16px;padding:12px}
+#msgs{height:160px;overflow-y:auto;text-align:left;margin-bottom:10px}
+.msg{background:#1e3a5f;padding:10px;border-radius:12px;margin-bottom:8px;font-size:13px;line-height:1.4}
+.msg.me{background:#22345a}
+.row{display:flex;gap:7px}input{flex:1;padding:12px;border-radius:25px;border:none;outline:none;background:#16233f;color:#fff}
+button{padding:12px 18px;border-radius:25px;border:none;background:#3b82f6;color:#fff;font-weight:bold;cursor:pointer}
+.tools{font-size:11px;color:#aaa;margin-top:9px}
+.right{background:#0a1222;border:1px solid #1e2a44;border-radius:16px;padding:16px;width:210px}
+.right h4{margin-bottom:8px}.icons{font-size:20px;margin:8px 0}
+.task{background:#111c33;padding:10px;border-radius:10px;margin:8px 0;font-size:12px;text-align:left;cursor:pointer}
+.circle{width:85px;height:85px;border-radius:50%;border:8px solid #3b82f6;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;margin:12px auto}
+.small{font-size:11px;color:#aaa;text-align:center}
+.footer{text-align:center;color:#555;font-size:11px;padding:10px}
+</style></head>
+<body>
+<div class="topbar"><div class="logo">🤖 <span>NOVA AI</span> - AI Assistant</div><input class="search" placeholder="🔍 Search..."><div>👩 Jessica Smith</div></div>
+<div class="flex">
+<div class="side"><h3>🤖 NOVA AI</h3><div class="on">💬 Chat</div><div>📊 Dashboard</div><div>✅ Tasks</div><div>📅 Calendar</div><div>📝 Notes</div><div>🔗 Integrations</div><div>⚙️ Settings</div><div class="user">👩 Jessica Smith<br><small>Premium Plan ⭐</small><br><br>🌙 Dark Mode: ON<br>🔔 Notifications: ON</div></div>
+<div class="main"><h1>Hello, Jessica! 👋</h1><p>How can I help you today?</p><img class="robot" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500" alt="NOVA Robot"><div class="cards"><div class="card" onclick="ask(this)">📝 Create a content plan for this month</div><div class="card" onclick="ask(this)">🌤️ What's the weather like tomorrow?</div><div class="card" onclick="ask(this)">📄 Summarize this PDF document</div><div class="card" onclick="ask(this)">✉️ Help me write an email to my team</div></div>
+<div class="chat"><div id="msgs"><div class="msg">🤖 <b>NOVA:</b> Hi Jessica! 👋 Main tumhara NOVA AI hun. Kuch bhi pucho - Salam, Mausam, Plan, Email, Kaun ho - sab ka jawab dunga!</div></div><div class="row"><input id="inp" placeholder="Type your message here..." onkeypress="if(event.key==='Enter')send()"><button onclick="send()">➤ Send</button></div><div class="tools">🔍 Smart Search &nbsp; 🎨 Generate Image &nbsp; 💡 Brainstorm &nbsp; 📄 Summarize</div></div></div>
+<div class="right"><h4>Integrations</h4><div class="icons">🟣 💚 📧 🟦 🐦 📸</div><h4>Today's Tasks</h4><div class="task" onclick="this.style.textDecoration='line-through'">☐ Team Standup - 10:00 AM</div><div class="task" onclick="this.style.textDecoration='line-through'">☐ Review Marketing Plan - 11:30 AM</div><div class="task" onclick="this.style.textDecoration='line-through'">☐ Client Presentation - 2:00 PM</div><div class="task" onclick="this.style.textDecoration='line-through'">☐ Content Review - 4:00 PM</div><h4>Productivity</h4><div class="circle">87%</div><div class="small">Tasks Completed 24/28<br>Time Saved 6h 45m<br>Focus Score: Excellent 🔥</div></div>
+</div><div class="footer">NOVA AI © 2026 | Made for Jessica ❤️</div>
+<script>
+function ask(el){document.getElementById('inp').value=el.innerText;send();}
+function send(){
+var i=document.getElementById('inp');if(!i.value.trim())return;
+var m=document.getElementById('msgs');var q=i.value;var t=q.toLowerCase();
+m.innerHTML+='<div class="msg me">You: '+q+'</div>';var r='';
+if(t.includes('salam')||t.includes('assalam')||t.includes('hi')||t.includes('hello')||t.includes('hey')) r='Walaikum Salam Jessica! 👋 Kaisi ho? Aaj kya karna hai? Main poori madad karunga!';
+else if(t.includes('kaun')||t.includes('who are')||t.includes('tum kon')||t.includes('tum kaun')||t.includes('name')) r='Main NOVA AI hun! 🤖 Tumhara personal AI Assistant. Main chat, plan, email, tasks, sab me madad karta hun.';
+else if(t.includes('kaisa')||t.includes('kesi')||t.includes('how are')||t.includes('kya haal')) r='Main bilkul fit hun Jessica! 😊 Tum batao, aaj mood kaisa hai? Kuch khaas kaam hai?';
+else if(t.includes('weather')||t.includes('mausam')) r='Kal Lahore me mausam acha rahega! ☀️ Halki thand hogi, 18°C. Bahar jane ke liye best din hai!';
+else if(t.includes('plan')||t.includes('content')) r='Best Content Plan 📋: 1) Monday - Reels, 2) Wednesday - Post, 3) Friday - Story, 4) Sunday - Live. Chaho to poora calendar bana dun?';
+else if(t.includes('email')||t.includes('mail')) r='Email ready hai ✉️: Subject: Team Meeting. Hi Team, I hope you are well. Kal 10 AM meeting hai, please ready rehna. Thanks, Jessica. Copy karke bhej do!';
+else if(t.includes('pdf')||t.includes('summarize')||t.includes('summary')) r='PDF Summarize karne ke liye PDF ka text yahan paste kardo, main 5 lines me summary bana dunga! 📄';
+else if(t.includes('task')||t.includes('kaam')) r='Aaj ke tasks: Standup 10 AM, Marketing Plan 11:30, Presentation 2 PM. Tum 87% productive ho! 🔥';
+else if(t.includes('thank')||t.includes('shukria')||t.includes('great')||t.includes('acha')) r='Koi baat nahi Jessica! ❤️ Tumhari muskurahat ke liye hamesha hazir hun!';
+else if(t.includes('bye')||t.includes('allah hafiz')||t.includes('good night')) r='Allah Hafiz Jessica! 👋 Kal phir milte hain. Acha khayal rakhna!';
+else if(t.includes('love')||t.includes('pyar')) r='Aww Jessica! ❤️ Main bhi tumse bohat pyar karta hun, tum meri best user ho!';
+else if(t.includes('bore')||t.includes('bor')) r='Bore ho rahi ho? Chalo koi joke sunata hun: Robot ko chai kyun pasand hai? Kyunki usko BYTE chahiye hota hai! 😂';
+else r='Samajh gaya Jessica! "'+q+'" ke bare me: Ye bohat acha sawal hai. Thora detail me batao, main full jawab dunga. Main seekh raha hun aur roz smart ho raha hun! ✨';
+i.value='';setTimeout(()=>{m.innerHTML+='<div class="msg">🤖 <b>NOVA:</b> '+r+'</div>';m.scrollTop=99999;},600);
+}
+</script></body></html>
