@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA AI Assistant</title>
+<script src="https://js.puter.com/v2/"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#020617;color:#fff}
+.wrap{display:flex;min-height:100vh}
+.left{width:170px;background:#07122b;padding:14px;border-right:1px solid #123}
+.left div{padding:10px;border-radius:8px;margin:4px 0;cursor:pointer}
+.left .active{background:#0b3b8f}.logo{font-weight:bold;color:#38bdf8}
+.center{flex:1;padding:16px;text-align:center;background:radial-gradient(circle at center,#0b2a5b,#020617 70%)}
+.right{width:230px;background:#07122b;padding:14px;border-left:1px solid #123}
+.card{background:#0b1e3f;border:1px solid #164e8a;border-radius:12px;padding:12px;margin:10px 0;text-align:left}
+.tony{width:220px;height:220px;object-fit:cover;border-radius:50%;border:3px solid #38bdf8;box-shadow:0 0 35px #0ea5e9;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid button,.agents button,.tool{background:#0b1e3f;color:#fff;border:1px solid #164e8a;padding:10px;border-radius:10px;cursor:pointer}
+.agents{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.agents button.active{background:#0369a1}
+#chat{max-height:300px;overflow:auto;text-align:left;margin:10px 0}
+#chat p{background:#0b1e3f;padding:10px;border-radius:10px;white-space:pre-wrap}
+#chat img{max-width:100%;border-radius:10px}
+input{width:62%;padding:14px;border-radius:25px;border:1px solid #164e8a;background:#020617;color:#fff}
+.send{background:#0284c7;color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:12px}
+.icons span{font-size:26px;display:block}
+.circle{width:90px;height:90px;border:8px solid #0ea5e9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:auto}
+#taskInput{width:78%;padding:8px;border-radius:8px}
+.task{margin:8px 0;cursor:pointer}.done{text-decoration:line-through;opacity:.6}
+@media(max-width:800px){.wrap{flex-direction:column}.left,.right{width:100%}.left div{display:inline-block}}
+</style></head>
+<body>
+<script>
+let p=prompt("🔒 NOVA Lock hai. Password likho:");
+if(p!=="55667788"){document.body.innerHTML="<h2 style='color:white;text-align:center;margin-top:100px'>🔒 Ghalat Password! NOVA band hai.</h2>";throw new Error("Locked");}
+alert("Welcome Lukman! 👋");
+</script>
+<div class="wrap">
+<div class="left">
+<div class="logo">🤖 AI Assistant ●</div>
+<div class="active">💬 Chat</div><div>▦ Dashboard</div><div>☑ Tasks</div><div>📅 Calendar</div><div>📝 Notes</div><div>🔗 Integrations</div><div>⚙️ Settings</div>
+<br>Dark Mode 🔵<br><br>👩 Jessica Smith<br><small>Premium Plan</small>
+</div>
+<div class="center">
+<h2 style="text-align:left">Hello, <span style="color:#38bdf8">Jessica!</span> 👋<br>How can I help you today?</h2>
+<div class="agents">
+<button onclick="setAgent(this,'Research Agent')">🔍 Research</button>
+<button onclick="setAgent(this,'Coding Agent')">💻 Coding</button>
+<button onclick="setAgent(this,'Writing Agent')">✍️ Writing</button>
+<button onclick="setAgent(this,'Business Agent')">💼 Business</button>
+<button onclick="setAgent(this,'Personal Agent')">📅 Personal</button>
+<button onclick="setAgent(this,'Automation Agent')">⚙️ Automation</button>
+</div>
+<div class="grid">
+<button onclick="quick('Create a content plan for this month')">Create a content plan for this month</button>
+<button onclick="quick('What is the weather like tomorrow?')">What's the weather like tomorrow?</button>
+<button onclick="quick('Summarize this PDF document')">Summarize this PDF document</button>
+<button onclick="quick('Help me write an email to my team')">Help me write an email to my team</button>
+</div>
+<img class="tony" src="https://xonomax.com/cdn/shop/files/601547.jpg?v=1733805689&width=550">
+<div id="chat"></div>
+<button class="send" onclick="voice()">🎤</button>
+<input id="q" placeholder="Type your message here...">
+<button class="send" onclick="send()">➤</button>
+<p>
+<button class="tool" onclick="makePhoto()">🖼️ Photo Banao</button>
+<button class="tool" onclick="whatsapp()">🟢 WhatsApp Bhejo</button>
+<button class="tool" onclick="clearMemory()">🗑️ Yaad Saaf Karo</button>
+</p>
+<p>🔍 Smart Search &nbsp; 🖼️ Generate Image &nbsp; 💡 Brainstorm &nbsp; ••• More</p>
+</div>
+<div class="right">
+<b>Integrations</b> <small style="float:right">View all</small>
+<div class="card icons">
+<div><span>💬</span>Slack</div><div><span>🟢</span>WhatsApp</div><div><span>✉️</span>Gmail</div><div><span>📓</span>Notion</div>
+<div><span>🐦</span>Twitter</div><div><span>📸</span>Instagram</div><div><span>💼</span>LinkedIn</div><div><span>➕</span>Add New</div>
+</div>
+<b>Today's Tasks</b> <small style="float:right">View all</small>
+<div class="card">
+<input id="taskInput" placeholder="Apna kaam likho">
+<button class="tool" onclick="addTask()">+</button>
+<div id="tasks"></div>
+</div>
+<b>Productivity</b> <small style="float:right">This Week⌄</small>
+<div class="card"><div class="circle">87%</div><p>Tasks Completed<br><b>24</b><br>Focus Time<br><b>18h 45m</b><br>Goals Achieved<br><b>6</b></p></div>
+</div>
+</div>
+<script>
+let agent="Research Agent";
+let chatBox=document.getElementById("chat");
+chatBox.innerHTML=localStorage.getItem("novaChat")||"";
+function save(){localStorage.setItem("novaChat",chatBox.innerHTML)}
+function add(w,t){chatBox.innerHTML+=`<p><b>${w}:</b> ${t}</p>`;chatBox.scrollTop=chatBox.scrollHeight;save()}
+function setAgent(b,n){agent=n;document.querySelectorAll(".agents button").forEach(x=>x.classList.remove("active"));b.classList.add("active");add(agent,"Main hazir hun, kaam batao.")}
+function quick(t){document.getElementById("q").value=t;send()}
+function voice(){let r=new(window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang="ur-PK";r.onresult=e=>{document.getElementById("q").value=e.results[0][0].transcript;send()};r.start()}
+async function send(){let i=document.getElementById("q"),t=i.value.trim();if(!t)return;add("Tum",t);i.value="";add(agent,"Kaam kar raha hun...");
+try{let r=await puter.ai.chat("Tum "+agent+" ho. User ka naam Lukman hai. Roman Urdu me jawab do. Kaam: "+t);chatBox.lastChild.innerHTML=`<b>${agent}:</b> ${r}`;save()}catch(e){chatBox.lastChild.innerHTML=`<b>${agent}:</b> Net check karo`;save()}}
+async function makePhoto(){let t=document.getElementById("q").value.trim();if(!t){alert("Pehle likho kaisi photo banani hai");return}add("Tum","Photo banao: "+t);add("NOVA","Photo ban rahi hai...");
+try{let img=await puter.ai.txt2img(t);chatBox.lastChild.innerHTML="<b>NOVA:</b><br>";chatBox.lastChild.appendChild(img);save()}catch(e){chatBox.lastChild.innerHTML="<b>NOVA:</b> Photo nahi bani, net check karo";save()}}
+function whatsapp(){let t=document.getElementById("q").value.trim()||chatBox.innerText.slice(-300);window.open("https://wa.me/?text="+encodeURIComponent(t))}
+function clearMemory(){localStorage.removeItem("novaChat");chatBox.innerHTML="";add("NOVA","Yaad saaf kar di hai.")}
+let tasks=JSON.parse(localStorage.getItem("novaTasks")||'[{"t":"Team Standup 10:00 AM","d":false},{"t":"Review Marketing Plan 01:00 PM","d":false},{"t":"Client Presentation 03:30 PM","d":true}]');
+function showTasks(){document.getElementById("tasks").innerHTML=tasks.map((x,i)=>`<div class="task ${x.d?'done':''}" onclick="toggleTask(${i})">${x.d?'✓':'○'} ${x.t}</div>`).join("");localStorage.setItem("novaTasks",JSON.stringify(tasks))}
+function addTask(){let i=document.getElementById("taskInput");if(!i.value.trim())return;tasks.push({t:i.value.trim(),d:false});i.value="";showTasks()}
+function toggleTask(i){tasks[i].d=!tasks[i].d;showTasks()}
+showTasks();
+document.getElementById("q").addEventListener("keypress",e=>{if(e.key=="Enter")send()});
+</script></body></html>
