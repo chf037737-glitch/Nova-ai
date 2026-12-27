@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI Assistant</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071326;color:#eaf4ff;font-family:Arial,sans-serif}
+.app{display:grid;grid-template-columns:210px 1fr 230px;min-height:100vh}
+aside{background:#0b1b32;padding:20px;border-right:1px solid #183653}
+h1,h2{color:#55c7ff}
+.logo{font-size:27px;font-weight:bold;color:#55c7ff;margin-bottom:30px}
+button{cursor:pointer}
+.menu button,.agent button,.action{
+width:100%;padding:13px;margin:5px 0;border:1px solid #244665;
+border-radius:10px;background:#102641;color:white;text-align:left
+}
+main{padding:25px;text-align:center}
+.robot{width:230px;height:230px;margin:15px auto;display:block;filter:drop-shadow(0 0 25px #168dff)}
+.chat{max-width:700px;margin:20px auto;background:#0c203a;border:1px solid #21486a;border-radius:15px;padding:15px}
+#messages{height:220px;overflow:auto;text-align:left;padding:10px}
+input{padding:14px;border:1px solid #315878;border-radius:10px;background:#07182d;color:white;width:75%}
+.send{padding:14px;border:0;border-radius:10px;background:#168ee8;color:white}
+.agent{max-width:700px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.agent button{text-align:center}
+.task{padding:10px;background:#102641;border-radius:8px;margin:8px 0}
+@media(max-width:800px){
+.app{grid-template-columns:1fr}
+aside{border-right:0;border-bottom:1px solid #183653}
+.menu{display:grid;grid-template-columns:repeat(3,1fr)}
+main{padding:15px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside>
+<div class="logo">✦ NOVA AI</div>
+<div class="menu">
+<button onclick="show('Chat')">💬 Chat</button>
+<button onclick="show('Dashboard')">📊 Dashboard</button>
+<button onclick="show('Tasks')">✅ Tasks</button>
+<button onclick="show('Notes')">📝 Notes</button>
+<button onclick="show('Settings')">⚙️ Settings</button>
+</div>
+<h3>My Assistant</h3>
+<p>Personal AI System</p>
+<p id="status">● Ready</p>
+</aside>
+
+<main>
+<h1 id="heading">Welcome to NOVA AI</h1>
+<p>Your personal AI assistant</p>
+
+<!-- ROBOT BUILT INTO THIS HTML FILE -->
+<svg class="robot" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#8ceaff"/>
+<stop offset=".5" stop-color="#168ce8"/>
+<stop offset="1" stop-color="#102e76"/>
+</linearGradient>
+<filter id="glow">
+<feGaussianBlur stdDeviation="5" result="blur"/>
+<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+<ellipse cx="150" cy="270" rx="85" ry="13" fill="#087bdb" opacity=".35"/>
+<path d="M105 205 L85 250 Q150 275 215 250 L195 205" fill="#123e83" stroke="#56caff" stroke-width="5"/>
+<rect x="115" y="190" width="70" height="65" rx="25" fill="url(#body)" stroke="#74e6ff" stroke-width="4"/>
+<path d="M95 75 Q150 35 205 75 L220 155 Q220 195 185 205 L115 205 Q80 195 80 155Z" fill="url(#body)" stroke="#85eaff" stroke-width="5" filter="url(#glow)"/>
+<rect x="96" y="91" width="108" height="75" rx="28" fill="#06182e" stroke="#55cfff" stroke-width="4"/>
+<ellipse cx="124" cy="126" rx="12" ry="17" fill="#43dfff" filter="url(#glow)"/>
+<ellipse cx="176" cy="126" rx="12" ry="17" fill="#43dfff" filter="url(#glow)"/>
+<path d="M130 151 Q150 162 170 151" fill="none" stroke="#52dfff" stroke-width="4" stroke-linecap="round"/>
+<path d="M150 40 V20 M140 20 H160" stroke="#58dfff" stroke-width="5" stroke-linecap="round"/>
+<circle cx="150" cy="17" r="8" fill="#65eaff" filter="url(#glow)"/>
+<path d="M83 115 L60 125 V165 L88 170 M217 115 L240 125 V165 L212 170" fill="none" stroke="#48bfff" stroke-width="9" stroke-linecap="round"/>
+<circle cx="60" cy="145" r="12" fill="#1d8de9" stroke="#75eaff" stroke-width="4"/>
+<circle cx="240" cy="145" r="12" fill="#1d8de9" stroke="#75eaff" stroke-width="4"/>
+<path d="M130 215 L130 240 M170 215 L170 240" stroke="#7ceaff" stroke-width="5"/>
+<circle cx="150" cy="220" r="8" fill="#b4f7ff"/>
+</svg>
+
+<h2>Meet Your AI Agents</h2>
+<div class="agent">
+<button onclick="selectAgent('Main Manager')">👑 Main Manager Agent</button>
+<button onclick="selectAgent('YouTube')">▶ YouTube Agent</button>
+<button onclick="selectAgent('Facebook')">📘 Facebook Agent</button>
+<button onclick="selectAgent('Instagram')">📸 Instagram Agent</button>
+<button onclick="selectAgent('Business')">💼 Business Agent</button>
+</div>
+
+<div class="chat">
+<h3 id="agentName">NOVA Chat</h3>
+<div id="messages">
+<p><b>NOVA:</b> Assalam o Alaikum! Main NOVA hoon. Aap kya kaam karna chahte hain?</p>
+</div>
+<input id="message" placeholder="Message NOVA..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="send" onclick="sendMessage()">Send</button>
+<button class="send" onclick="voiceInput()">🎤</button>
+</div>
+</main>
+
+<aside>
+<h2>Quick Panel</h2>
+<h3>Today's Tasks</h3>
+<input id="taskInput" placeholder="Add a task..." style="width:100%">
+<button class="send" onclick="addTask()">Add Task</button>
+<div id="tasks"></div>
+<h3>Quick Actions</h3>
+<button class="action" onclick="window.open('https://www.youtube.com','_blank')">▶ YouTube</button>
+<button class="action" onclick="window.open('https://www.facebook.com','_blank')">📘 Facebook</button>
+<button class="action" onclick="window.open('https://www.instagram.com','_blank')">📸 Instagram</button>
+<button class="action" onclick="window.open('https://web.whatsapp.com','_blank')">WhatsApp</button>
+</aside>
+
+</div>
+
+<script>
+const API_URL = "https://nova-ai-rho-olive.vercel.app/api/chat";
+let currentAgent = "Main Manager";
+
+function show(page){
+ document.getElementById("heading").innerText=page;
+}
+
+function selectAgent(agent){
+ currentAgent=agent;
+ document.getElementById("agentName").innerText=agent+" Agent";
+ addMessage("NOVA",agent+" Agent selected. What would you like to do?");
+}
+
+function addMessage(who,text){
+ const box=document.getElementById("messages");
+ const p=document.createElement("p");
+ const b=document.createElement("b");
+ b.textContent=who+": ";
+ p.appendChild(b);
+ p.appendChild(document.createTextNode(text));
+ box.appendChild(p);
+ box.scrollTop=box.scrollHeight;
+}
+
+async function sendMessage(){
+ const input=document.getElementById("message");
+ const message=input.value.trim();
+ if(!message)return;
+
+ addMessage("You",message);
+ input.value="";
+ document.getElementById("status").innerText="● Connecting...";
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    message:currentAgent+": "+message
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.reply || "Server error: "+response.status);
+  }
+
+  addMessage("NOVA",data.reply || "No reply received.");
+  document.getElementById("status").innerText="● Online";
+
+ }catch(error){
+  addMessage("NOVA","Connection error: "+error.message);
+  document.getElementById("status").innerText="● Offline";
+ }
+}
+
+function voiceInput(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){
+  addMessage("NOVA","Voice input is not supported in this browser.");
+  return;
+ }
+ const recognition=new Speech();
+ recognition.lang="en-US";
+ recognition.onresult=e=>{
+  document.getElementById("message").value=e.results[0][0].transcript;
+ };
+ recognition.start();
+}
+
+function addTask(){
+ const input=document.getElementById("taskInput");
+ const task=input.value.trim();
+ if(!task)return;
+ const div=document.createElement("div");
+ div.className="task";
+ div.textContent="☐ "+task;
+ document.getElementById("tasks").appendChild(div);
+ input.value="";
+}
+</script>
+
+</body>
+</html>
